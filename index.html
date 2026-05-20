@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hindi Resume Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f4f9ff;
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 900px;
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      display: none;
+      animation: fade 0.4s ease;
+      margin-bottom: 20px;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1, h2 {
+      color: #1565ff;
+      margin-bottom: 15px;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 30px 10px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      margin-bottom: 25px;
+      color: #555;
+    }
+
+    button {
+      border: none;
+      background: #1565ff;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #0047d6;
+      transform: scale(1.03);
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #d7d7d7;
+      font-size: 14px;
+      outline: none;
+    }
+
+    textarea {
+      resize: none;
+      min-height: 100px;
+    }
+
+    .templates {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .template-card {
+      border: 2px solid #dbe7ff;
+      padding: 20px;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .template-card:hover,
+    .template-card.active-template {
+      border-color: #1565ff;
+      background: #eef4ff;
+    }
+
+    .resume {
+      background: white;
+      border-radius: 18px;
+      padding: 30px;
+      border: 2px solid #e5e5e5;
+    }
+
+    .resume-header {
+      border-bottom: 2px solid #1565ff;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+
+    .resume-header h1 {
+      margin-bottom: 5px;
+    }
+
+    .watermark {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      opacity: 0.12;
+      font-size: 28px;
+      font-weight: 700;
+      color: #1565ff;
+      pointer-events: none;
+      transform: rotate(-15deg);
+      z-index: 999;
+    }
+
+    .resume-section {
+      margin-bottom: 22px;
+    }
+
+    .resume-section h3 {
+      color: #1565ff;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #1565ff;
+      color: white;
+      padding: 7px 12px;
+      border-radius: 50px;
+      margin: 5px;
+      font-size: 13px;
+    }
+
+    .template-modern {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      overflow: hidden;
+      border-radius: 20px;
+    }
+
+    .modern-sidebar {
+      background: #1565ff;
+      color: white;
+      padding: 25px;
+    }
+
+    .modern-content {
+      padding: 25px;
+      background: white;
+    }
+
+    .template-clean {
+      background: #ffffff;
+      border: 1px solid #dce8ff;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+    }
+
+    .template-classic {
+      background: white;
+      border: 2px solid #1d3557;
+      color: #1d3557;
+    }
+
+    .template-classic .resume-header {
+      border-bottom: 2px solid #1d3557;
+    }
+
+    .template-classic h3,
+    .template-classic h1 {
+      color: #1d3557;
+    }
+
+    .template-fresher {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+      border: 1px solid #eef3ff;
+    }
+
+    .template-fresher .resume-header {
+      text-align: center;
+      border-bottom: 1px solid #dce8ff;
+    }
+
+    .template-fresher h3 {
+      color: #1565ff;
+    }
+
+    .template-clean {
+      background: #f9fbff;
+    }
+
+    .template-classic {
+      border-top: 8px solid #1565ff;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      button,
+      .btn-row {
+        display: none !important;
+      }
+
+      .screen {
+        display: block !important;
+        box-shadow: none;
+        border: none;
+      }
+
+      .watermark {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .screen {
+        padding: 18px;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .btn-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Home Screen -->
+  <section class="screen active" id="home">
+    <div class="hero">
+      <h1>Hindi Resume Maker</h1>
+      <p>Professional Resume banaaye sirf kuch minutes mein 🚀</p>
+      <button onclick="nextScreen('personal')">Start Resume</button>
+    </div>
+  </section>
+
+  <!-- Personal Info -->
+  <section class="screen" id="personal">
+    <h2>1. Personal Information</h2>
+    <form>
+      <input type="text" id="name" placeholder="Aapka Naam" />
+      <input type="text" id="phone" placeholder="Phone Number" />
+      <input type="email" id="email" placeholder="Email Address" />
+      <input type="text" id="city" placeholder="City" />
+
+      <select id="jobType">
+        <option value="">Job Type Select Karein</option>
+        <option>Full Time</option>
+        <option>Part Time</option>
+        <option>Work From Home</option>
+        <option>Internship</option>
+      </select>
+
+      <textarea id="summary" placeholder="Apne baare mein likhiye"></textarea>
+    </form>
+
+    <div class="btn-row">
+      <button onclick="nextScreen('home')">Back</button>
+      <button onclick="nextScreen('education')">Next</button>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="screen" id="education">
+    <h2>2. Education</h2>
+    <form>
+      <input type="text" id="school10" placeholder="10th School Name" />
+      <input type="text" id="year10" placeholder="10th Passing Year" />
+      <input type="text" id="percent10" placeholder="10th Percentage" />
+
+      <input type="text" id="school12" placeholder="12th School Name" />
+      <input type="text" id="year12" placeholder="12th Passing Year" />
+      <input type="text" id="percent12" placeholder="12th Percentage" />
+
+      <label>
+        <input type="checkbox" id="graduationToggle" onchange="toggleGraduation()" /> Graduation Complete
+      </label>
+
+      <div id="graduationFields" style="display:none;">
+        <input type="text" id="college" placeholder="College Name" />
+        <input type="text" id="degree" placeholder="Degree" />
+        <input type="text" id="year" placeholder="Graduation Year" />
+      </div>
+    </form>
+
+    <div class="btn-row">
+      <button onclick="nextScreen('personal')">Back</button>
+      <button onclick="nextScreen('skills')">Next</button>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="screen" id="skills">
+    <h2>3. Skills</h2>
+
+    <form>
+      <label><input type="checkbox" class="skill" value="Computer" /> Computer</label>
+      <label><input type="checkbox" class="skill" value="Excel" /> Excel</label>
+      <label><input type="checkbox" class="skill" value="Driving" /> Driving</label>
+      <label><input type="checkbox" class="skill" value="English" /> English</label>
+      <label><input type="checkbox" class="skill" value="Customer Service" /> Customer Service</label>
+      <label><input type="checkbox" class="skill" value="Data Entry" /> Data Entry</label>
+      <label><input type="checkbox" class="skill" value="Teaching" /> Teaching</label>
+    </form>
+
+    <div class="btn-row">
+      <button onclick="nextScreen('education')">Back</button>
+      <button onclick="nextScreen('experience')">Next</button>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="screen" id="experience">
+    <h2>4. Experience</h2>
+
+    <form>
+      <select id="experienceToggle" onchange="toggleExperience()">
+        <option value="no">Experience Hai?</option>
+        <option value="yes">Haan</option>
+        <option value="no">Nahi</option>
+      </select>
+
+      <div id="experienceFields" style="display:none;">
+        <input type="text" id="company" placeholder="Company Name" />
+        <input type="text" id="role" placeholder="Designation" />
+        <input type="text" id="yearsExp" placeholder="Kitne Saal Experience" />
+      </div>
+    </form>
+
+    <div class="btn-row">
+      <button onclick="nextScreen('skills')">Back</button>
+      <button onclick="nextScreen('template')">Next</button>
+    </div>
+  </section>
+
+  <!-- Template Selection -->
+  <section class="screen" id="template">
+    <h2>5. Template Selection</h2>
+
+    <div class="templates">
+      <div class="template-card active-template" onclick="selectTemplate('modern', this)">
+        <h3>Modern</h3>
+        <p>Blue Sidebar Style</p>
+      </div>
+
+      <div class="template-card" onclick="selectTemplate('clean', this)">
+        <h3>Clean</h3>
+        <p>Simple Professional Look</p>
+      </div>
+
+      <div class="template-card" onclick="selectTemplate('classic', this)">
+        <h3>Classic</h3>
+        <p>Govt Job Style Resume</p>
+      </div>
+
+      <div class="template-card" onclick="selectTemplate('fresher', this)">
+        <h3>Fresher</h3>
+        <p>Minimal Clean Resume</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button onclick="nextScreen('experience')">Back</button>
+      <button onclick="generateResume()">Preview Resume</button>
+    </div>
+  </section>
+
+  <!-- Resume Preview -->
+  <section class="screen" id="preview">
+    <div class="watermark">ResumeHindi.in</div>
+    <h2>6. Resume Preview</h2>
+
+    <div class="resume template-modern" id="resumeBox">
+
+      <div class="modern-sidebar" id="sidebarArea">
+        <h2 style="color:white; margin-bottom:20px;">Skills</h2>
+        <div id="rSkills"></div>
+      </div>
+
+      <div class="modern-content">
+        <div class="resume-header">
+          <h1 id="rName">Your Name</h1>
+          <p id="rEmail"></p>
+          <p id="rPhone"></p>
+        </div>
+
+        <div class="resume-section">
+          <h3>Profile Summary</h3>
+          <p id="rSummary"></p>
+        </div>
+
+        <div class="resume-section">
+          <h3>Education</h3>
+          <p id="rEducation"></p>
+        </div>
+
+        <div class="resume-section">
+          <h3>Experience</h3>
+          <p id="rExperience"></p>
+        </div>
+      </div>
+
+    </div>
+
+      <div class="resume-section">
+        <h3>Experience</h3>
+        <p id="rExperience"></p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button onclick="nextScreen('template')">Back</button>
+      <button onclick="downloadResume()">Free Download</button>
+      <button onclick="startPremiumPayment()">₹99 Premium Download</button>
+    </div>
+
+    <div id="coverLetterBox" style="display:none; margin-top:25px; background:#f5f9ff; padding:20px; border-radius:16px;">
+      <h2 style="color:#1565ff; margin-bottom:15px;">Choose Cover Letter Template</h2>
+
+      <select id="coverTemplate" onchange="generateCoverLetter()" style="margin-bottom:20px;">
+        <option value="fresher">Fresher Cover Letter</option>
+        <option value="experienced">Experienced Cover Letter</option>
+        <option value="careerchange">Career Change Cover Letter</option>
+      </select>
+      <h2 style="color:#1565ff; margin-bottom:15px;">Premium Cover Letter</h2>
+      <p id="coverLetterText"></p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  let selectedTemplate = 'modern';
+  let premiumUnlocked = false;
+
+  function nextScreen(id) {
+    document.querySelectorAll('.screen').forEach(screen => {
+      screen.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  function selectTemplate(template, element) {
+    selectedTemplate = template;
+
+    document.querySelectorAll('.template-card').forEach(card => {
+      card.classList.remove('active-template');
+    });
+
+    element.classList.add('active-template');
+  }
+
+  function generateResume() {
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const city = document.getElementById('city').value;
+    const jobType = document.getElementById('jobType').value;
+    const summary = document.getElementById('summary').value;
+
+    const school10 = document.getElementById('school10').value;
+    const year10 = document.getElementById('year10').value;
+    const percent10 = document.getElementById('percent10').value;
+
+    const school12 = document.getElementById('school12').value;
+    const year12 = document.getElementById('year12').value;
+    const percent12 = document.getElementById('percent12').value;
+
+    const college = document.getElementById('college').value;
+    const degree = document.getElementById('degree').value;
+    const year = document.getElementById('year').value;
+
+    const skills = Array.from(document.querySelectorAll('.skill:checked')).map(skill => skill.value);
+
+    const company = document.getElementById('company').value;
+    const role = document.getElementById('role').value;
+    const yearsExp = document.getElementById('yearsExp').value;
+
+    document.getElementById('rName').innerText = name || 'Your Name';
+    document.getElementById('rEmail').innerText = email;
+    document.getElementById('rPhone').innerText = `${phone} | ${city} | ${jobType}`;
+    document.getElementById('rSummary').innerText = summary;
+
+    document.getElementById('rEducation').innerText = `10th: ${school10} (${year10}) - ${percent10}%
+12th: ${school12} (${year12}) - ${percent12}%
+Graduation: ${degree} - ${college} (${year})`;
+
+    document.getElementById('rExperience').innerText = `${role} at ${company} - ${yearsExp} Years`;
+
+    const skillsContainer = document.getElementById('rSkills');
+    skillsContainer.innerHTML = '';
+
+    skills.forEach(skill => {
+      if(skill.trim() !== '') {
+        const span = document.createElement('span');
+        span.className = 'tag';
+        span.innerText = skill.trim();
+        skillsContainer.appendChild(span);
+      }
+    });
+
+    const resumeBox = document.getElementById('resumeBox');
+    resumeBox.className = 'resume';
+
+    if(selectedTemplate === 'modern') {
+      resumeBox.classList.add('template-modern');
+
+      resumeBox.innerHTML = `
+        <div class="modern-sidebar">
+          <h2 style="color:white; margin-bottom:20px;">Skills</h2>
+          <div id="rSkillsSide"></div>
+        </div>
+
+        <div class="modern-content">
+          <div class="resume-header">
+            <h1>${name}</h1>
+            <p>${email}</p>
+            <p>${phone} | ${city} | ${jobType}</p>
+          </div>
+
+          <div class="resume-section">
+            <h3>Profile Summary</h3>
+            <p>${summary}</p>
+          </div>
+
+          <div class="resume-section">
+            <h3>Education</h3>
+            <p>
+            10th: ${school10} (${year10}) - ${percent10}%<br>
+            12th: ${school12} (${year12}) - ${percent12}%<br>
+            Graduation: ${degree} - ${college} (${year})
+            </p>
+          </div>
+
+          <div class="resume-section">
+            <h3>Experience</h3>
+            <p>${role} at ${company} - ${yearsExp} Years</p>
+          </div>
+        </div>
+      `;
+
+      const skillBox = document.getElementById('rSkillsSide');
+
+      skills.forEach(skill => {
+        const span = document.createElement('span');
+        span.className = 'tag';
+        span.innerText = skill;
+        skillBox.appendChild(span);
+      });
+    }
+
+    if(selectedTemplate === 'clean') {
+      resumeBox.classList.add('template-fresher');
+    }
+
+    if(selectedTemplate === 'classic') {
+      resumeBox.classList.add('template-classic');
+    }
+
+    if(selectedTemplate === 'fresher') {
+      resumeBox.classList.add('template-fresher');
+    }
+
+    nextScreen('preview');
+  }
+
+  function toggleGraduation() {
+    const graduationFields = document.getElementById('graduationFields');
+    const toggle = document.getElementById('graduationToggle');
+
+    graduationFields.style.display = toggle.checked ? 'block' : 'none';
+  }
+
+  function toggleExperience() {
+    const expFields = document.getElementById('experienceFields');
+    const toggle = document.getElementById('experienceToggle').value;
+
+    expFields.style.display = toggle === 'yes' ? 'block' : 'none';
+  }
+
+  function startPremiumPayment() {
+    const options = {
+      key: 'rzp_test_1234567890abcd',
+      amount: 9900,
+      currency: 'INR',
+      name: 'ResumeHindi.in',
+      description: 'Premium Resume Download',
+      image: 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png',
+      handler: function (response) {
+        premiumUnlocked = true;
+
+        document.querySelector('.watermark').style.display = 'none';
+
+        generateCoverLetter();
+
+        alert('Payment Successful ✅ Premium Unlock Ho Gaya');
+
+        setTimeout(() => {
+          window.print();
+        }, 500);
+      },
+      theme: {
+        color: '#1565ff'
+      }
+    };
+
+    const rzp = new Razorpay(options);
+    rzp.open();
+  }
+
+  function generateCoverLetter() {
+    const name = document.getElementById('name').value;
+    const role = document.getElementById('role').value;
+    const skills = Array.from(document.querySelectorAll('.skill:checked')).map(skill => skill.value).join(', ');
+
+    const template = document.getElementById('coverTemplate').value;
+
+    let coverLetter = '';
+
+    if(template === 'fresher') {
+      coverLetter = `Dear Hiring Manager,
+
+My name is ${name} and I am excited to apply for this opportunity as a fresher candidate. I have skills in ${skills} and I am eager to learn and grow professionally.
+
+I am hardworking, dedicated and ready to contribute positively to your company.
+
+Thank You
+${name}`;
+    }
+
+    if(template === 'experienced') {
+      coverLetter = `Dear Hiring Manager,
+
+My name is ${name} and I have professional experience working as ${role || 'a professional candidate'}. My skills include ${skills}.
+
+I believe my experience and dedication can help your company achieve great results. I would love the opportunity to join your team.
+
+Thank You
+${name}`;
+    }
+
+    if(template === 'careerchange') {
+      coverLetter = `Dear Hiring Manager,
+
+My name is ${name} and I am looking for a career change opportunity. I have transferable skills such as ${skills} which make me adaptable and capable of learning quickly.
+
+I am passionate about starting a new journey and contributing my full potential to your organization.
+
+Thank You
+${name}`;
+    }
+
+    document.getElementById('coverLetterBox').style.display = 'block';
+    document.getElementById('coverLetterText').innerText = coverLetter;
+  }
+
+  function downloadResume() {
+    if(!premiumUnlocked) {
+      document.querySelector('.watermark').style.display = 'block';
+    }
+
+    alert('PDF save karne ke liye Save as PDF sele
+          
